@@ -1,5 +1,10 @@
 # AGENTS.md
 
+> **このリポジトリのルール(ルートの AGENTS.md)を優先すること。**
+> infra/ のCDKコードは人間が書く。AIはコンストラクトを丸ごと生成せず、
+> レビュー・解説・差分の提案(理由つき)にとどめる。
+> 以下の手順は、レビューや解説の際に参照すること。
+
 This is an AWS CDK app written in TypeScript. The app entry point is the file in
 `bin/` that creates the `App`; the stack is defined in `lib/` (the `*-stack.ts`
 file). `cdk.json` tells the CDK Toolkit how to run the app.
