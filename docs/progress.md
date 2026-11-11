@@ -4,7 +4,8 @@
 - 2026-11-10 app/fetch_games.py で指定日の試合をJSON保存(ローカル実行)
 - 2026-11-10 Dockerイメージ化、docker runで同じ処理を実行
 - 2026-11-11 Node.js v24へ更新、IAM Identity Center(SSO)設定、旧アクセスキー無効化
-- 2026-11-11 CDKプロジェクト作成(infra/)、cdk bootstrap(ap-northeast-1)
+- 2026-11-11 CDKでS3バケット(データ保存用)を定義・デプロイ(RETAIN、パブリックアクセスブロック、SSE-S3、HTTPS強制)
 
 ## 次にやること
-- S3バケットをCDKで定義してデプロイ
+- .gitattributes で改行コードをLFに統一
+- ECRリポジトリをCDKで作成し、Dockerイメージをpush
