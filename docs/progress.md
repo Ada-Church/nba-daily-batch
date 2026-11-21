@@ -5,6 +5,8 @@
 - 2026-11-10 Dockerイメージ化、docker runで同じ処理を実行
 - 2026-11-11 Node.js v24へ更新、IAM Identity Center(SSO)設定、旧アクセスキー無効化
 - 2026-11-11 CDKでS3バケット(データ保存用)を定義・デプロイ(RETAIN、パブリックアクセスブロック、SSE-S3、HTTPS強制)
+- 2026-11-21 fetch_games.py をS3保存に対応(環境変数 S3_BUCKET で切り替え)、ローカルからS3保存を確認
+- 2026-11-21 APIキーをSSM Parameter Store(SecureString)にCLIで登録、イメージを再push
 
 ## 次にやること
 - .gitattributes で改行コードをLFに統一

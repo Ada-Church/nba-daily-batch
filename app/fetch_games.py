@@ -1,4 +1,9 @@
-"""指定日のNBA試合結果をballdontlie APIから取得し、JSONで保存する。"""
+"""指定日のNBA試合結果をballdontlie APIから取得し、JSONで保存する。
+
+保存先:
+- 環境変数 S3_BUCKET があれば S3 に保存
+- なければ OUTPUT_DIR(既定: data)配下のローカルファイルに保存
+"""
 import argparse
 import json
 import os
@@ -7,6 +12,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import boto3
 import requests
 from dotenv import load_dotenv
 
@@ -49,6 +55,27 @@ def fetch_games(api_key: str, target_date: str) -> list[dict]:
             return games
 
 
+def save_games(games: list[dict], target_date: str) -> str:
+    """S3またはローカルに保存し、保存先を返す。"""
+    body = json.dumps(games, ensure_ascii=False, indent=2)
+    key = f"raw/games/{target_date}.json"
+
+    bucket = os.environ.get("S3_BUCKET")
+    if bucket:
+        boto3.client("s3").put_object(
+            Bucket=bucket,
+            Key=key,
+            Body=body.encode("utf-8"),
+            ContentType="application/json",
+        )
+        return f"s3://{bucket}/{key}"
+
+    out_path = Path(os.environ.get("OUTPUT_DIR", "data")) / key
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(body, encoding="utf-8")
+    return str(out_path)
+
+
 def main() -> None:
     load_dotenv()
     parser = argparse.ArgumentParser()
@@ -58,14 +85,10 @@ def main() -> None:
 
     api_key = os.environ["BALLDONTLIE_API_KEY"]
     games = fetch_games(api_key, args.date)
-
-    out_dir = Path(os.environ.get("OUTPUT_DIR", "data")) / "raw" / "games"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{args.date}.json"
-    out_path.write_text(json.dumps(games, ensure_ascii=False, indent=2), encoding="utf-8")
+    location = save_games(games, args.date)
 
     final = sum(1 for g in games if g.get("status_state") == "final")
-    print(f"{args.date}: {len(games)} games ({final} final) -> {out_path}")
+    print(f"{args.date}: {len(games)} games ({final} final) -> {location}")
 
 
 if __name__ == "__main__":
