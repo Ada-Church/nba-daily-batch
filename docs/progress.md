@@ -9,6 +9,7 @@
 - 2026-11-21 APIキーをSSM Parameter Store(SecureString)にCLIで登録、イメージを再push
 - 2026-11-22 ECSクラスター、Fargateタスク定義(0.25vCPU/512MiB)、CloudWatch Logs(2週間保持)をCDKで作成
   - APIキーはSSMからシークレットとして注入、タスクロールにS3への書き込み(PutObject)のみ許可
+- 2026-11-22 CLIで run-task を実行し、ECSからS3への保存とCloudWatch Logsへの出力を確認
 
 ## 作業開始時にやること
 - aws sso login --profile nba-dev
