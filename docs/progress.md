@@ -7,6 +7,12 @@
 - 2026-11-11 CDKでS3バケット(データ保存用)を定義・デプロイ(RETAIN、パブリックアクセスブロック、SSE-S3、HTTPS強制)
 - 2026-11-21 fetch_games.py をS3保存に対応(環境変数 S3_BUCKET で切り替え)、ローカルからS3保存を確認
 - 2026-11-21 APIキーをSSM Parameter Store(SecureString)にCLIで登録、イメージを再push
+- 2026-11-22 ECSクラスター、Fargateタスク定義(0.25vCPU/512MiB)、CloudWatch Logs(2週間保持)をCDKで作成
+  - APIキーはSSMからシークレットとして注入、タスクロールにS3への書き込み(PutObject)のみ許可
+
+## 作業開始時にやること
+- aws sso login --profile nba-dev
+- Docker Desktopの起動(Dockerを使う場合)
 
 ## 次にやること
 - .gitattributes で改行コードをLFに統一
